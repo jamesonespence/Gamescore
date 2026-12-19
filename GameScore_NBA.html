@@ -200,7 +200,6 @@ td.nm small{color:var(--muted);font-size:11px;margin-left:4px}
 .ldr b{font-family:var(--f-disp);letter-spacing:.08em;text-transform:uppercase;font-size:16px;display:block;margin-bottom:2px}
 .num{font-size:clamp(44px,14vw,76px)}
 .clock .t{font-size:22px}
-.nav .seg .segb{font-size:13px;padding:10px 2px}
 td,th{white-space:nowrap}
 .tw th,.tw td{padding:7px 2px;font-size:13px}
 .tw th{font-size:11px;letter-spacing:.04em}
@@ -218,9 +217,10 @@ h1{font-size:26px}
 <div class="wrap">
   <nav class="sport" aria-label="Sport"><a href="GameScore.html">NHL</a><a class="on" href="GameScore_NBA.html" aria-current="page">NBA</a></nav>
   <div id="err" class="err" hidden></div>
-  <div class="verbar"><span>GameScore NBA v1.2</span><button type="button" id="relbtn" class="linkbtn" aria-expanded="false">Release notes</button></div>
+  <div class="verbar"><span>GameScore NBA v1.3</span><button type="button" id="relbtn" class="linkbtn" aria-expanded="false">Release notes</button></div>
   <section id="notes" class="panel notes" hidden>
     <h3>Release notes</h3>
+    <h4>v1.3</h4><ul><li>Buttons now use exactly the NHL page styles: the tab row, the team buttons and the Box score / More stats toggle (same size, font and colors).</li></ul>
     <h4>v1.2</h4><ul><li>Large NHL | NBA switch at the top of the page (replaces the small Switch to NHL link). The NHL page has the same switch, so you can move both ways.</li></ul>
     <h4>v1.1</h4><ul><li>Restyled to match the NHL page: same fonts, colors, score board, tab buttons, game picker, sync bar and stat bars. Three-digit scores sized to fit a phone. Players table fits without sideways scrolling: Box score view (MIN, PTS, REB, AST, FG, 3P, +/-) and More stats view (FT, STL, BLK, TO, PF, TS%, eFG%). Lineup and Advanced buttons shown as coming soon.</li></ul>
     <h4>v1.0</h4><ul><li>First NBA page, styled like the NHL page. Score (quarters, current run, top performers, recent scoring), Stats (team comparison with bars, plus eFG%, TS% and bench points), Players (box score and more stats, starters first). Data comes from ESPN through the NBA updater. Coming next: Lineup, Advanced, quarter filter, player cards.</li></ul>
@@ -327,7 +327,7 @@ function statsV(d,T,P){var A=T.away,H=T.home,a=A.stats,b=H.stats;if(!a.length)re
 var VIEWS={box:['MIN','PTS','REB','AST','FG','3PT','+/-'],more:['FT','STL','BLK','TO','PF','TS%','eFG%']};
 function playersV(d,T,P){var s=st.side,t=T[s],list=sortP(P[s]);
  var jump='<div class="jump"><button type="button" class="segb ja'+(s==='away'?' on':'')+'" data-s="away">'+esc(T.away.abbr)+'</button><button type="button" class="segb jb'+(s==='home'?' on':'')+'" data-s="home">'+esc(T.home.abbr)+'</button></div>';
- var pvb='<div class="seg sm" style="margin-top:8px">'+[['box','Box score'],['more','More stats']].map(function(x){return '<button type="button" class="segb'+(st.pv===x[0]?' on':'')+'" data-pv="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+ var pvb='<div class="jump" role="group" aria-label="Table view" style="margin:8px 0 0">'+[['box','Box score'],['more','More stats']].map(function(x){return '<button type="button" class="segb'+(st.pv===x[0]?' on':'')+'" data-pv="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
  if(!list.length)return '<section class="panel"><h2>Players</h2>'+jump+'<p class="sub">Players appear once the game starts.</p></section>';
  var cols=VIEWS[st.pv],maxP=0;list.forEach(function(p){if(p.pts>maxP)maxP=p.pts});
  function cell(p,c){if(c==='TS%')return ts(p.pts,p.fga,p.fta);if(c==='eFG%')return efg(p.fgm,p.tpm,p.fga);var v=p.v[c];if(v==null)return '-';if(c==='PTS'&&p.pts===maxP&&maxP>0)return '<b class="'+(s==='away'?'ta':'tb')+'">'+esc(v)+'</b>';return esc(v)}
