@@ -1,0 +1,101 @@
+name: NBA data check
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Test NBA data sources
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          from datetime import datetime, timedelta, timezone
+
+          UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36',
+                'Accept': 'application/json',
+                'Origin': 'https://www.nba.com', 'Referer': 'https://www.nba.com/'}
+          rows = []
+
+          def get(label, url, timeout=20):
+              t = time.time()
+              try:
+                  req = urllib.request.Request(url, headers=UA)
+                  with urllib.request.urlopen(req, timeout=timeout) as r:
+                      raw = r.read()
+                  dt = round(time.time() - t, 1)
+                  try:
+                      d = json.loads(raw)
+                  except Exception:
+                      d = None
+                  rows.append((label, 'OK 200', '%d KB' % (len(raw) // 1024), '%ss' % dt, ''))
+                  return d
+              except urllib.error.HTTPError as e:
+                  rows.append((label, 'FAIL HTTP %s' % e.code, '-', '%ss' % round(time.time() - t, 1), ''))
+              except Exception as e:
+                  rows.append((label, 'FAIL', '-', '%ss' % round(time.time() - t, 1), str(e)[:60]))
+              return None
+
+          def note(text):
+              r = list(rows[-1]); r[4] = text; rows[-1] = tuple(r)
+
+          now = datetime.now(timezone.utc) - timedelta(hours=5)
+          dstr = now.strftime('%Y%m%d')
+
+          # ESPN
+          sb = get('ESPN scoreboard', 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=' + dstr)
+          evid = None
+          if sb:
+              ev = sb.get('events') or []
+              note('%d games on %s' % (len(ev), dstr))
+              if ev:
+                  evid = ev[0]['id']
+                  c = ev[0]['competitions'][0]['competitors']
+                  print('ESPN first game', ev[0].get('shortName'), ev[0]['status']['type']['description'])
+          if evid:
+              sm = get('ESPN game summary', 'https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=' + str(evid))
+              if sm:
+                  bx = sm.get('boxscore') or {}
+                  players = bx.get('players') or []
+                  n = sum(len(g.get('statistics', [{}])[0].get('athletes', [])) for g in players) if players else 0
+                  plays = sm.get('plays') or []
+                  starters = 0
+                  for g in players:
+                      for a in (g.get('statistics') or [{}])[0].get('athletes', []):
+                          if a.get('starter'):
+                              starters += 1
+                  note('keys: %s | players %d starters %d plays %d' % (','.join(sorted(sm.keys()))[:60], n, starters, len(plays)))
+          get('ESPN injuries', 'https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/injuries')
+
+          # NBA.com CDN
+          cs = get('NBA.com cdn scoreboard', 'https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json')
+          gid = None
+          if cs:
+              gms = (cs.get('scoreboard') or {}).get('games') or []
+              note('%d games, date %s' % (len(gms), (cs.get('scoreboard') or {}).get('gameDate')))
+              if gms:
+                  gid = gms[0]['gameId']
+          if gid:
+              bs = get('NBA.com cdn boxscore', 'https://cdn.nba.com/static/json/liveData/boxscore/boxscore_%s.json' % gid)
+              if bs:
+                  g = bs.get('game') or {}
+                  note('status %s, away players %d' % (g.get('gameStatusText'), len((g.get('awayTeam') or {}).get('players') or [])))
+              pb = get('NBA.com cdn playbyplay', 'https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_%s.json' % gid)
+              if pb:
+                  note('%d actions' % len((pb.get('game') or {}).get('actions') or []))
+          get('NBA.com schedule', 'https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json')
+
+          # stats.nba.com (expected to be blocked)
+          get('stats.nba.com (expected blocked)', 'https://stats.nba.com/stats/scoreboardv2?DayOffset=0&GameDate=%s&LeagueID=00' % now.strftime('%Y-%m-%d'), timeout=12)
+
+          lines = ['## NBA data check', '', '| Source | Result | Size | Time | Note |', '|---|---|---|---|---|']
+          for r in rows:
+              lines.append('| ' + ' | '.join(r) + ' |')
+          out = '\n'.join(lines)
+          print(out)
+          p = os.environ.get('GITHUB_STEP_SUMMARY')
+          if p:
+              with open(p, 'a') as f:
+                  f.write(out + '\n')
+          PY
