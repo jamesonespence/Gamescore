@@ -1,0 +1,307 @@
+header.id = 401910133
+header.uid = s:40~l:46~e:401910133
+header.season.year = 2027
+header.season.current = True
+header.season.type = 2
+header.timeValid = True
+header.competitions [list of 1]
+header.competitions[0].id = 401910133
+header.competitions[0].uid = s:40~l:46~e:401910133~c:401910133
+header.competitions[0].date = 2026-12-19T00:00Z
+header.competitions[0].neutralSite = False
+header.competitions[0].conferenceCompetition = False
+header.competitions[0].boxscoreAvailable = True
+header.competitions[0].commentaryAvailable = False
+header.competitions[0].liveAvailable = False
+header.competitions[0].shotChartAvailable = True
+header.competitions[0].timeoutsAvailable = True
+header.competitions[0].possessionArrowAvailable = False
+header.competitions[0].onWatchESPN = False
+header.competitions[0].recent = False
+header.competitions[0].wallclockAvailable = True
+header.competitions[0].boxscoreSource = full
+header.competitions[0].playByPlaySource = full
+header.competitions[0].competitors [list of 2]
+header.competitions[0].competitors[0].id = 30
+header.competitions[0].competitors[0].uid = s:40~l:46~t:30
+header.competitions[0].competitors[0].order = 0
+header.competitions[0].competitors[0].homeAway = home
+header.competitions[0].competitors[0].winner = True
+header.competitions[0].competitors[0].team.id = 30
+header.competitions[0].competitors[0].team.guid = 377633c2-0dd1-91a1-83c0-9ed2d0c00ea1
+header.competitions[0].competitors[0].team.uid = s:40~l:46~t:30
+header.competitions[0].competitors[0].team.location = Charlotte
+header.competitions[0].competitors[0].team.name = Hornets
+header.competitions[0].competitors[0].team.abbreviation = CHA
+header.competitions[0].competitors[0].team.displayName = Charlotte Hornets
+header.competitions[0].competitors[0].team.color = 008ca8
+header.competitions[0].competitors[0].team.alternateColor = 1d1060
+header.competitions[0].competitors[0].team.logos [list of 16]
+header.competitions[0].competitors[0].team.logos[0] {dict keys: href,width,height,alt,rel,lastUpdated}
+header.competitions[0].competitors[0].team.links [list of 1]
+header.competitions[0].competitors[0].team.links[0] {dict keys: rel,href,text}
+header.competitions[0].competitors[0].score = 121
+header.competitions[0].competitors[0].linescores [list of 4]
+header.competitions[0].competitors[0].linescores[0] {dict keys: displayValue}
+header.competitions[0].competitors[0].record [list of 3]
+header.competitions[0].competitors[0].record[0] {dict keys: type,summary,displayValue}
+header.competitions[0].competitors[0].possession = False
+header.competitions[0].status.type.id = 3
+header.competitions[0].status.type.name = STATUS_FINAL
+header.competitions[0].status.type.state = post
+header.competitions[0].status.type.completed = True
+header.competitions[0].status.type.description = Final
+header.competitions[0].status.type.detail = Final
+header.competitions[0].status.type.shortDetail = Final
+header.competitions[0].broadcasts [list of 3]
+header.competitions[0].broadcasts[0].type.id = 6
+header.competitions[0].broadcasts[0].type.shortName = Subscription Package
+header.competitions[0].broadcasts[0].market.id = 3
+header.competitions[0].broadcasts[0].market.type = Away
+header.competitions[0].broadcasts[0].media.shortName = NBA League Pass
+header.competitions[0].broadcasts[0].lang = en
+header.competitions[0].broadcasts[0].region = us
+header.competitions[0].broadcasts[0].isNational = False
+header.competitions[0].series [list of 1]
+header.competitions[0].series[0].type = season
+header.competitions[0].series[0].title = Regular Season Series
+header.competitions[0].series[0].description = Regular Season Series
+header.competitions[0].series[0].summary = CHA leads series 1-0
+header.competitions[0].series[0].completed = False
+header.competitions[0].series[0].totalCompetitions = 2
+header.competitions[0].series[0].competitors [list of 2]
+header.competitions[0].series[0].competitors[0] {dict keys: id,uid,wins,ties,team}
+header.competitions[0].series[0].events [list of 2]
+header.competitions[0].series[0].events[0] {dict keys: $ref,id}
+header.competitions[0].series[0].startDate = 2026-12-19T00:00Z
+header.competitions[0].boxscoreMinutes = True
+header.links [list of 6]
+header.links[0].rel [list of 3]
+header.links[0].rel[0] = summary
+header.links[0].href = https://www.espn.com/nba/game/_/gameId/401910133/thunder-hornets
+header.links[0].text = Gamecast
+header.links[0].shortText = Summary
+header.links[0].isExternal = False
+header.links[0].isPremium = False
+header.league.id = 46
+header.league.uid = s:40~l:46
+header.league.name = National Basketball Association
+header.league.abbreviation = NBA
+header.league.shortName = NBA
+header.league.slug = nba
+header.league.isTournament = False
+header.league.links [list of 19]
+header.league.links[0].rel [list of 3]
+header.league.links[0].rel[0] = index
+header.league.links[0].href = https://www.espn.com/nba/
+header.league.links[0].text = Index
+header.league.logos [list of 2]
+header.league.logos[0].href = https://a.espncdn.com/i/teamlogos/leagues/500/nba.png
+header.league.logos[0].rel [list of 2]
+header.league.logos[0].rel[0] = full
+boxscore.teams [list of 2]
+boxscore.teams[0].team.id = 25
+boxscore.teams[0].team.uid = s:40~l:46~t:25
+boxscore.teams[0].team.slug = oklahoma-city-thunder
+boxscore.teams[0].team.location = Oklahoma City
+boxscore.teams[0].team.name = Thunder
+boxscore.teams[0].team.abbreviation = OKC
+boxscore.teams[0].team.displayName = Oklahoma City Thunder
+boxscore.teams[0].team.shortDisplayName = Thunder
+boxscore.teams[0].team.color = 007ac1
+boxscore.teams[0].team.alternateColor = ef3b24
+boxscore.teams[0].team.logo = https://a.espncdn.com/i/teamlogos/nba/500/okc.png
+boxscore.teams[0].statistics [list of 25]
+boxscore.teams[0].statistics[0].name = fieldGoalsMade-fieldGoalsAttempted
+boxscore.teams[0].statistics[0].displayValue = 42-88
+boxscore.teams[0].statistics[0].label = FG
+boxscore.teams[0].displayOrder = 1
+boxscore.teams[0].homeAway = away
+boxscore.players [list of 2]
+boxscore.players[0].team.id = 25
+boxscore.players[0].team.uid = s:40~l:46~t:25
+boxscore.players[0].team.slug = oklahoma-city-thunder
+boxscore.players[0].team.location = Oklahoma City
+boxscore.players[0].team.name = Thunder
+boxscore.players[0].team.abbreviation = OKC
+boxscore.players[0].team.displayName = Oklahoma City Thunder
+boxscore.players[0].team.shortDisplayName = Thunder
+boxscore.players[0].team.color = 007ac1
+boxscore.players[0].team.alternateColor = ef3b24
+boxscore.players[0].team.logo = https://a.espncdn.com/i/teamlogos/nba/500/okc.png
+boxscore.players[0].statistics [list of 1]
+boxscore.players[0].statistics[0].names [list of 14]
+boxscore.players[0].statistics[0].names[0] = MIN
+boxscore.players[0].statistics[0].keys [list of 14]
+boxscore.players[0].statistics[0].keys[0] = minutes
+boxscore.players[0].statistics[0].labels [list of 14]
+boxscore.players[0].statistics[0].labels[0] = MIN
+boxscore.players[0].statistics[0].descriptions [list of 14]
+boxscore.players[0].statistics[0].descriptions[0] = Minutes
+boxscore.players[0].statistics[0].athletes [list of 12]
+boxscore.players[0].statistics[0].athletes[0] {dict keys: active,athlete,starter,didNotPlay,reason,ejected,stats}
+boxscore.players[0].statistics[0].totals [list of 14]
+boxscore.players[0].statistics[0].totals[0] = 
+boxscore.players[0].displayOrder = 1
+leaders [list of 2]
+leaders[0].team.id = 30
+leaders[0].team.uid = s:40~l:46~t:30
+leaders[0].team.displayName = Charlotte Hornets
+leaders[0].team.abbreviation = CHA
+leaders[0].team.links [list of 2]
+leaders[0].team.links[0].href = https://www.espn.com/nba/team/_/name/cha/charlotte-hornets
+leaders[0].team.links[0].text = Clubhouse
+leaders[0].team.logo = https://a.espncdn.com/i/teamlogos/nba/500/cha.png
+leaders[0].team.logos [list of 4]
+leaders[0].team.logos[0].href = https://a.espncdn.com/i/teamlogos/nba/500/cha.png
+leaders[0].team.logos[0].width = 500
+leaders[0].team.logos[0].height = 500
+leaders[0].team.logos[0].alt = 
+leaders[0].team.logos[0].rel [list of 2]
+leaders[0].team.logos[0].rel[0] = full
+leaders[0].team.logos[0].lastUpdated = 2024-06-25T21:17Z
+leaders[0].leaders [list of 3]
+leaders[0].leaders[0].name = points
+leaders[0].leaders[0].displayName = Points
+leaders[0].leaders[0].leaders [list of 1]
+leaders[0].leaders[0].leaders[0].displayValue = 28
+leaders[0].leaders[0].leaders[0].value = 28.0
+leaders[0].leaders[0].leaders[0].athlete {dict keys: id,uid,guid,lastName,fullName,displayName,shortName,links,headshot,jersey,position,team,status}
+leaders[0].leaders[0].leaders[0].statistics [list of 3]
+leaders[0].leaders[0].leaders[0].statistics[0] {dict keys: name,displayName,shortDisplayName,description,abbreviation,value,displayValue}
+leaders[0].leaders[0].leaders[0].mainStat {dict keys: value,label}
+leaders[0].leaders[0].leaders[0].summary = 10/16 FG, 3/3 FT
+injuries [list of 2]
+injuries[0].team.id = 30
+injuries[0].team.uid = s:40~l:46~t:30
+injuries[0].team.displayName = Charlotte Hornets
+injuries[0].team.abbreviation = CHA
+injuries[0].team.links [list of 2]
+injuries[0].team.links[0].href = https://www.espn.com/nba/team/_/name/cha/charlotte-hornets
+injuries[0].team.links[0].text = Clubhouse
+injuries[0].team.logo = https://a.espncdn.com/i/teamlogos/nba/500/cha.png
+injuries[0].team.logos [list of 4]
+injuries[0].team.logos[0].href = https://a.espncdn.com/i/teamlogos/nba/500/cha.png
+injuries[0].team.logos[0].width = 500
+injuries[0].team.logos[0].height = 500
+injuries[0].team.logos[0].alt = 
+injuries[0].team.logos[0].rel [list of 2]
+injuries[0].team.logos[0].rel[0] = full
+injuries[0].team.logos[0].lastUpdated = 2024-06-25T21:17Z
+injuries[0].injuries [list of 2]
+injuries[0].injuries[0].status = Day-To-Day
+injuries[0].injuries[0].date = 2026-12-19T02:50Z
+injuries[0].injuries[0].athlete.id = 4433287
+injuries[0].injuries[0].athlete.uid = s:40~l:46~a:4433287
+injuries[0].injuries[0].athlete.guid = b5998278-e957-3116-b87e-0e0bbc518dc5
+injuries[0].injuries[0].athlete.lastName = Miller
+injuries[0].injuries[0].athlete.fullName = Brandon Miller
+injuries[0].injuries[0].athlete.displayName = Brandon Miller
+injuries[0].injuries[0].athlete.shortName = B. Miller
+injuries[0].injuries[0].athlete.links [list of 1]
+injuries[0].injuries[0].athlete.links[0] {dict keys: rel,href,text}
+injuries[0].injuries[0].athlete.headshot.href = https://a.espncdn.com/i/headshots/nba/players/full/4433287.png
+injuries[0].injuries[0].athlete.headshot.alt = Brandon Miller
+injuries[0].injuries[0].athlete.jersey = 24
+injuries[0].injuries[0].athlete.position.name = Forward
+injuries[0].injuries[0].athlete.position.displayName = Forward
+injuries[0].injuries[0].athlete.position.abbreviation = F
+injuries[0].injuries[0].athlete.collegeAthlete.$ref = http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/mens-coll
+injuries[0].injuries[0].athlete.status.id = 1
+injuries[0].injuries[0].athlete.status.name = Active
+injuries[0].injuries[0].athlete.status.type = active
+injuries[0].injuries[0].athlete.status.abbreviation = Active
+injuries[0].injuries[0].type.id = 6
+injuries[0].injuries[0].type.name = INJURY_STATUS_DAYTODAY
+injuries[0].injuries[0].type.description = day-to-day
+injuries[0].injuries[0].type.abbreviation = DD
+injuries[0].injuries[0].details.fantasyStatus.description = GTD
+injuries[0].injuries[0].details.fantasyStatus.abbreviation = GTD
+injuries[0].injuries[0].details.fantasyStatus.displayDescription = GTD
+injuries[0].injuries[0].details.type = Head
+injuries[0].injuries[0].details.location = Head
+injuries[0].injuries[0].details.returnDate = 2026-12-19
+gameInfo.venue.id = 1893
+gameInfo.venue.guid = 9de776f2-6215-3f4d-ba9b-058f3004d175
+gameInfo.venue.fullName = Spectrum Center
+gameInfo.venue.shortName = Spectrum Center
+gameInfo.venue.address.city = Charlotte
+gameInfo.venue.address.state = NC
+gameInfo.venue.grass = False
+gameInfo.venue.images [list of 1]
+gameInfo.venue.images[0].href = https://a.espncdn.com/i/venues/nba/day/1893.jpg
+gameInfo.venue.images[0].width = 2000
+gameInfo.venue.images[0].height = 1125
+gameInfo.venue.images[0].alt = 
+gameInfo.venue.images[0].rel [list of 2]
+gameInfo.venue.images[0].rel[0] = full
+gameInfo.attendance = 17943
+gameInfo.officials [list of 3]
+gameInfo.officials[0].fullName = Bill Kennedy
+gameInfo.officials[0].displayName = Bill Kennedy
+gameInfo.officials[0].position.name = Referee
+gameInfo.officials[0].position.displayName = Referee
+gameInfo.officials[0].position.id = 40
+gameInfo.officials[0].order = 1
+plays [list of 451]
+plays[0].id = 4019101334
+plays[0].sequenceNumber = 4
+plays[0].type.id = 615
+plays[0].type.text = Jumpball
+plays[0].text = Isaiah Hartenstein vs. Moussa Diabate (Grayson Allen gains possession)
+plays[0].awayScore = 0
+plays[0].homeScore = 0
+plays[0].period.number = 1
+plays[0].period.displayValue = 1st Quarter
+plays[0].clock.displayValue = 12:00
+plays[0].scoringPlay = False
+plays[0].scoreValue = 0
+plays[0].team.id = 30
+plays[0].participants [list of 3]
+plays[0].participants[0].athlete.id = 4433249
+plays[0].wallclock = 2026-12-19T00:10:18Z
+plays[0].shootingPlay = False
+plays[0].coordinate.x = -214748340
+plays[0].coordinate.y = -214748365
+plays[0].pointsAttempted = 0
+plays[0].shortDescription = Jump Ball
+plays[225].id = 401910133335
+plays[225].sequenceNumber = 335
+plays[225].type.id = 110
+plays[225].type.text = Driving Layup Shot
+plays[225].text = Kenrich Williams makes driving layup (Shai Gilgeous-Alexander assists)
+plays[225].awayScore = 59
+plays[225].homeScore = 58
+plays[225].period.number = 3
+plays[225].period.displayValue = 3rd Quarter
+plays[225].clock.displayValue = 11:32
+plays[225].scoringPlay = True
+plays[225].scoreValue = 2
+plays[225].team.id = 25
+plays[225].participants [list of 2]
+plays[225].participants[0].athlete.id = 3133626
+plays[225].wallclock = 2026-12-19T01:22:24Z
+plays[225].shootingPlay = True
+plays[225].coordinate.x = 27
+plays[225].coordinate.y = 2
+plays[225].pointsAttempted = 2
+plays[225].shortDescription = +2 Points
+plays[450].id = 401910133675
+plays[450].sequenceNumber = 675
+plays[450].type.id = 402
+plays[450].type.text = End Game
+plays[450].text = End of Game
+plays[450].awayScore = 109
+plays[450].homeScore = 121
+plays[450].period.number = 4
+plays[450].period.displayValue = 4th Quarter
+plays[450].clock.displayValue = 0.0
+plays[450].scoringPlay = False
+plays[450].scoreValue = 0
+plays[450].wallclock = 2026-12-19T02:20:27Z
+plays[450].shootingPlay = False
+plays[450].coordinate.x = -214748340
+plays[450].coordinate.y = -214748365
+plays[450].pointsAttempted = 0
+plays[450].shortDescription = End of Game
+TOPKEYS boxscore,gameInfo,leaders,injuries,plays,header,wallclockAvailable,fetchedAt,gs_state,gs_game
