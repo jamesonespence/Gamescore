@@ -208,14 +208,20 @@ td,th{white-space:nowrap}
 h1{font-size:26px}
 .run{font-family:var(--f-disp);font-weight:800;font-size:18px;letter-spacing:.05em;text-transform:uppercase}
 
+
+.sport{display:flex;gap:6px}
+.sport a{flex:1 1 0;text-align:center;text-decoration:none;font-family:var(--f-disp);font-weight:800;font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);background:var(--surface);border:2px solid var(--line);border-radius:8px;padding:9px 4px}
+.sport a.on{background:var(--chip);color:var(--chip-fg);border-color:var(--chip)}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="sport" aria-label="Sport"><a href="GameScore.html">NHL</a><a class="on" href="GameScore_NBA.html" aria-current="page">NBA</a></nav>
   <div id="err" class="err" hidden></div>
-  <div class="verbar"><span>GameScore NBA v1.1 &nbsp;|&nbsp; <a class="lk" href="GameScore.html">Switch to NHL</a></span><button type="button" id="relbtn" class="linkbtn" aria-expanded="false">Release notes</button></div>
+  <div class="verbar"><span>GameScore NBA v1.2</span><button type="button" id="relbtn" class="linkbtn" aria-expanded="false">Release notes</button></div>
   <section id="notes" class="panel notes" hidden>
     <h3>Release notes</h3>
+    <h4>v1.2</h4><ul><li>Large NHL | NBA switch at the top of the page (replaces the small Switch to NHL link). The NHL page has the same switch, so you can move both ways.</li></ul>
     <h4>v1.1</h4><ul><li>Restyled to match the NHL page: same fonts, colors, score board, tab buttons, game picker, sync bar and stat bars. Three-digit scores sized to fit a phone. Players table fits without sideways scrolling: Box score view (MIN, PTS, REB, AST, FG, 3P, +/-) and More stats view (FT, STL, BLK, TO, PF, TS%, eFG%). Lineup and Advanced buttons shown as coming soon.</li></ul>
     <h4>v1.0</h4><ul><li>First NBA page, styled like the NHL page. Score (quarters, current run, top performers, recent scoring), Stats (team comparison with bars, plus eFG%, TS% and bench points), Players (box score and more stats, starters first). Data comes from ESPN through the NBA updater. Coming next: Lineup, Advanced, quarter filter, player cards.</li></ul>
   </section>
