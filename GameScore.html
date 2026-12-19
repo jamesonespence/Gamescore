@@ -182,15 +182,20 @@ table.pt th:first-child,table.pt td:first-child{position:sticky;left:0;backgroun
 .notes h3{font-size:18px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
 .notes h4{margin:12px 0 2px;font-family:var(--f-disp);font-size:16px;letter-spacing:.04em}
 .notes ul{margin:2px 0 0;padding-left:18px;color:var(--fg);font-size:14px}
+
+.sport{display:flex;gap:6px}
+.sport a{flex:1 1 0;text-align:center;text-decoration:none;font-family:var(--f-disp);font-weight:800;font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);background:var(--surface);border:2px solid var(--line);border-radius:8px;padding:9px 4px}
+.sport a.on{background:var(--chip);color:var(--chip-fg);border-color:var(--chip)}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="sport" aria-label="Sport"><a class="on" href="GameScore.html" aria-current="page">NHL</a><a href="GameScore_NBA.html">NBA</a></nav>
   <div id="err" class="err" hidden></div>
-  <div class="verbar"><span>GameScore v1.25</span><button type="button" id="relbtn" class="linkbtn" aria-expanded="false">Release notes</button></div>
+  <div class="verbar"><span>GameScore v1.26</span><button type="button" id="relbtn" class="linkbtn" aria-expanded="false">Release notes</button></div>
   <section id="notes" class="panel notes" hidden>
     <h3>Release notes</h3>
-    <h4>v1.25</h4><ul><li>Players tab: the table is split into two views so nothing runs off the right edge of a phone. Box score shows G, A, SOG, Hit, Blk, PIM, FO. Ice time and Corsi shows TOI, PP, SH, CF, CA, CF%. Switch with the buttons above the table; the player name stays on the left in both.</li></ul>
+    <h4>v1.26</h4><ul><li>New NHL | NBA switch at the top of the page. Tap NBA to open the NBA GameScore.</li></ul><h4>v1.25</h4><ul><li>Players tab: the table is split into two views so nothing runs off the right edge of a phone. Box score shows G, A, SOG, Hit, Blk, PIM, FO. Ice time and Corsi shows TOI, PP, SH, CF, CA, CF%. Switch with the buttons above the table; the player name stays on the left in both.</li></ul>
     <h4>v1.24</h4><ul><li>Players tab: 5v5 Corsi now shows separate CF and CA columns (shot attempts for and against while the player was on the ice) next to CF%.</li></ul>
     <h4>v1.23</h4><ul><li>Fixed the scoreboard at intermission: the long clock label ran over the away/home score on a phone. It now wraps in the middle column and reads, for example, 1st intermission - 2nd period in.</li></ul>
     <h4>v1.22</h4><ul><li>Advanced tab: estimated time of possession and possession share, for the game and by period. The NHL does not publish possession time, so it is estimated from play-by-play (see the glossary).</li></ul>
