@@ -1,0 +1,281 @@
+name: Update NBA data
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: gamescore-nba-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - name: Fetch NBA data and publish to the data-nba branch
+        id: fetch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 -u - <<'PY'
+          import json, os, shutil, subprocess, sys, time, urllib.request, urllib.error
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime, timedelta, timezone
+          from zoneinfo import ZoneInfo
+
+          BRANCH = 'data-nba'
+          SB = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates='
+          SUM = 'https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='
+          MAX_NEW = 30
+          BUDGET = int(os.environ.get('GS_BUDGET', 45 * 60))
+          PAUSE = int(os.environ.get('GS_PAUSE', 10))
+          PRE_EVERY = 300
+          WORKERS = 8
+          DROP = ('article', 'news', 'videos', 'standings', 'pickcenter', 'againstTheSpread', 'odds',
+                  'winprobability', 'seasonseries', 'broadcasts', 'format', 'ticketsInfo', 'meta')
+
+          REPO = os.environ.get('REPO', '')
+          TOKEN = os.environ.get('GH_TOKEN', '')
+          REMOTE = os.environ.get('GS_REMOTE') or 'https://x-access-token:%s@github.com/%s.git' % (TOKEN, REPO)
+          START = time.time()
+
+
+          def get(url):
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (gamescore-nba)'})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return json.loads(r.read().decode('utf-8'))
+
+
+          def git(*args, check=True):
+              r = subprocess.run(['git'] + list(args), capture_output=True, text=True)
+              if check and r.returncode != 0:
+                  raise RuntimeError('git %s failed: %s' % (args[0], (r.stderr or '').replace(TOKEN, '***') if TOKEN else r.stderr))
+              return r
+
+
+          def setup():
+              if os.path.exists('out'):
+                  shutil.rmtree('out')
+              r = subprocess.run(['git', 'clone', '-q', '--depth', '1', '--branch', BRANCH, REMOTE, 'out'], capture_output=True, text=True)
+              if r.returncode != 0:
+                  print('No %s branch yet, starting a new one' % BRANCH)
+                  os.makedirs('out')
+                  os.chdir('out')
+                  git('init', '-q', '-b', BRANCH)
+                  git('remote', 'add', 'origin', REMOTE)
+              else:
+                  os.chdir('out')
+              git('config', 'user.name', 'github-actions')
+              git('config', 'user.email', 'actions@users.noreply.github.com')
+
+
+          def publish(stamp):
+              git('add', '-A')
+              has_head = git('rev-parse', '--verify', '-q', 'HEAD', check=False).returncode == 0
+              if has_head and git('diff', '--cached', '--quiet', check=False).returncode == 0:
+                  return False
+              if has_head:
+                  git('commit', '-q', '--amend', '-m', 'data ' + stamp)
+              else:
+                  git('commit', '-q', '-m', 'data ' + stamp)
+              git('push', '-q', '-f', 'origin', 'HEAD:' + BRANCH)
+              return True
+
+
+          def iso(s):
+              s = s or ''
+              if len(s) == 17 and s.endswith('Z'):
+                  return s[:16] + ':00Z'
+              return s
+
+
+          def mk(e, ds):
+              comp = (e.get('competitions') or [{}])[0]
+              cs = comp.get('competitors') or []
+              home = next((c for c in cs if c.get('homeAway') == 'home'), {})
+              away = next((c for c in cs if c.get('homeAway') == 'away'), {})
+              st = e.get('status') or {}
+              ty = st.get('type') or {}
+              state = {'pre': 'FUT', 'in': 'LIVE', 'post': 'FINAL'}.get(ty.get('state'), 'FUT')
+
+              def sc(c):
+                  try:
+                      return int(c.get('score'))
+                  except Exception:
+                      return None
+              return {'id': str(e.get('id')), 'date': ds, 'start': iso(e.get('date')),
+                      'away': (away.get('team') or {}).get('abbreviation'),
+                      'home': (home.get('team') or {}).get('abbreviation'),
+                      'state': state, 'as': sc(away), 'hs': sc(home),
+                      'detail': ty.get('shortDetail'), 'period': st.get('period'), 'clock': st.get('displayClock')}
+
+
+          def walk(o, path, out, depth, maxd):
+              if len(out) > 400:
+                  return
+              if isinstance(o, dict):
+                  if depth >= maxd:
+                      out.append('%s {dict keys: %s}' % (path, ','.join(list(o.keys())[:14])))
+                      return
+                  for k, v in o.items():
+                      walk(v, path + '.' + str(k), out, depth + 1, maxd)
+              elif isinstance(o, list):
+                  out.append('%s [list of %d]' % (path, len(o)))
+                  if o:
+                      walk(o[0], path + '[0]', out, depth + 1, maxd)
+              else:
+                  out.append('%s = %s' % (path, str(o)[:70]))
+
+
+          def write_schema(d):
+              try:
+                  out = []
+                  for k in ('header', 'boxscore', 'leaders', 'injuries', 'rosters', 'gameInfo'):
+                      if k in d:
+                          walk(d[k], k, out, 0, 6)
+                  pl = d.get('plays') or []
+                  out.append('plays [list of %d]' % len(pl))
+                  for i in (0, len(pl) // 2, max(len(pl) - 1, 0)):
+                      if pl:
+                          walk(pl[i], 'plays[%d]' % i, out, 0, 5)
+                  out.append('TOPKEYS ' + ','.join(d.keys()))
+                  with open('schema.txt', 'w') as f:
+                      f.write('\n'.join(out))
+              except Exception as e:
+                  print('schema failed', e)
+
+
+          def saved_final(path):
+              try:
+                  with open(path) as f:
+                      return json.load(f).get('gs_state') == 'FINAL'
+              except Exception:
+                  return False
+
+
+          def start_dt(g):
+              try:
+                  return datetime.fromisoformat(g['start'].replace('Z', '+00:00'))
+              except Exception:
+                  return None
+
+
+          def cycle():
+              t0 = time.time()
+              now = datetime.now(timezone.utc)
+              stamp = now.strftime('%Y-%m-%dT%H:%M:%SZ')
+              local = datetime.now(ZoneInfo('America/Toronto'))
+              today = local.strftime('%Y-%m-%d')
+              dates = [(local + timedelta(days=k)) for k in (-1, 0)]
+              print('Cycle', stamp, 'Toronto date', today)
+              byid = {}
+              for dt in dates:
+                  ds = dt.strftime('%Y-%m-%d')
+                  try:
+                      sb = get(SB + dt.strftime('%Y%m%d'))
+                  except Exception as e:
+                      print('Scoreboard failed', ds, e)
+                      continue
+                  for e in sb.get('events') or []:
+                      g = mk(e, ds)
+                      if g['id']:
+                          byid[g['id']] = g
+              if not byid:
+                  print('No games found this cycle')
+                  return stamp, False
+              games = sorted(byid.values(), key=lambda g: (g['start'] or '', g['id']))
+              os.makedirs('data', exist_ok=True)
+
+              todo = []
+              active = False
+              new_count = 0
+              for g in games:
+                  path = 'data/%s.json' % g['id']
+                  sd = start_dt(g)
+                  live = g['state'] == 'LIVE'
+                  final = g['state'] == 'FINAL'
+                  if live:
+                      active = True
+                  elif not final and sd is not None and now - timedelta(hours=1) <= sd <= now + timedelta(minutes=60):
+                      active = True
+                  if saved_final(path):
+                      continue
+                  soon = sd is not None and now - timedelta(hours=1) <= sd <= now + timedelta(hours=2)
+                  if live or soon or g['date'] == today:
+                      todo.append((g, path))
+                  elif final and new_count < MAX_NEW:
+                      todo.append((g, path))
+                      new_count += 1
+
+              def process(item):
+                  g, path = item
+                  try:
+                      if g['state'] == 'FUT':
+                          try:
+                              with open(path) as f:
+                                  old = json.load(f)
+                              ft = datetime.fromisoformat(old['fetchedAt'].replace('Z', '+00:00'))
+                              if (datetime.now(timezone.utc) - ft).total_seconds() < PRE_EVERY:
+                                  return True
+                          except Exception:
+                              pass
+                      d = get(SUM + g['id'])
+                      for k in DROP:
+                          d.pop(k, None)
+                      d['fetchedAt'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+                      d['gs_state'] = g['state']
+                      d['gs_game'] = g
+                      with open(path, 'w') as f:
+                          json.dump(d, f, separators=(',', ':'))
+                      if g['state'] != 'FUT' and not os.path.exists('schema.txt') and (d.get('plays') or []):
+                          write_schema(d)
+                      return True
+                  except Exception as e:
+                      print('Failed', g['id'], e)
+                      return False
+
+              with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+                  fetched = sum(1 for ok in ex.map(process, todo) if ok)
+              print('Fetched', fetched, 'of', len(todo), 'active', active, 'took', round(time.time() - t0, 1), 's')
+
+              keep = set(g['id'] for g in games)
+              for n in os.listdir('data'):
+                  if n.endswith('.json') and n[:-5] not in keep:
+                      os.remove(os.path.join('data', n))
+              saved = sorted(n[:-5] for n in os.listdir('data') if n.endswith('.json'))
+              with open('games.json', 'w') as f:
+                  json.dump({'sport': 'nba', 'today': today, 'saved': saved, 'games': games,
+                             'updatedAt': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}, f, separators=(',', ':'))
+              return stamp, active
+
+
+          setup()
+          chain = False
+          n = 0
+          while True:
+              n += 1
+              stamp, active = cycle()
+              try:
+                  pushed = publish(stamp)
+                  print('Published' if pushed else 'No change', 'cycle', n, flush=True)
+              except Exception as e:
+                  print('Publish failed', e)
+              if not active:
+                  break
+              if time.time() - START > BUDGET:
+                  chain = True
+                  break
+              time.sleep(PAUSE)
+
+          out = os.environ.get('GITHUB_OUTPUT')
+          if out:
+              with open(out, 'a') as f:
+                  f.write('chain=%s\n' % ('true' if chain else 'false'))
+          print('Done after', n, 'cycles, chain next run:', chain)
+          PY
+      - name: Start the next run if games are still on
+        if: steps.fetch.outputs.chain == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update_nba.yml --repo ${{ github.repository }} --ref main
